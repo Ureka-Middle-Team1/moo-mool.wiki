@@ -1,1 +1,1 @@
-### [🛠 Workflow](./Frontend-Git-Workflow)
+### [🛠 Workflow](./Git-Workflow-및-브랜치-전략)
