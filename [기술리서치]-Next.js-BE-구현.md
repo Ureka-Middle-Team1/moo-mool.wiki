@@ -14,7 +14,9 @@
 
 ## 1. API Routes로 간단한 BE 구현
 Nexjs에서는 app/api/hello.ts와 같이 api폴더 내 .ts파일을 생성하면 자동으로 해당 경로가 API 엔드포인트로 인식된다. 즉 사진 상 api폴더 내에 있는 chat, docs,echo, message는 각각 하나의 API 엔드포인트이며 locahost:5317/echo 이런식으로 url에 request요청을 하면 응답을 받을 수 있다.
+
 ![image](https://github.com/user-attachments/assets/4ffcec16-df52-41df-9a42-181160d1deb1)
+
 이를 활용해 가장 먼저 간단한 GET가 POST요청을 처리할 수 있는 /api/echo API를 만들었다
 ```typescript
 // api/echo/route.ts
