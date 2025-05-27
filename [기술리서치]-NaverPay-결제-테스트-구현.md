@@ -18,7 +18,22 @@
 ![image](https://github.com/user-attachments/assets/bbddc1f4-a29d-440a-a19c-2f03fee152aa)
 우선 코드는 JavaScript로 구현되어 있는데 typeScript 기반으로 변경하면 다음과 같다.
 
+```lua
+next-api-integration-lab/
+├── .env.local                       🔐 네이버페이 Client ID, chain ID 등 보관
+├── next.config.js
+├── package.json
+├── tsconfig.json
 
+├── src/
+│   ├── app/
+│   │   └── naverpay/
+│   │       └── page.tsx           ✅ 결제 버튼 및 결제창 호출 페이지
+│   │
+│   └── types/
+│       └── naverpay.d.ts          ✅ window.Naver 타입 선언 파일 (전역 확장)
+
+```
 
 ## 1. API Routes로 간단한 BE 구현
 Nexjs에서는 app/api/hello.ts와 같이 api폴더 내 .ts파일을 생성하면 자동으로 해당 경로가 API 엔드포인트로 인식된다. 즉 사진 상 api폴더 내에 있는 chat, docs,echo, message는 각각 하나의 API 엔드포인트이며 locahost:5317/echo 이런식으로 url에 request요청을 하면 응답을 받을 수 있다.
