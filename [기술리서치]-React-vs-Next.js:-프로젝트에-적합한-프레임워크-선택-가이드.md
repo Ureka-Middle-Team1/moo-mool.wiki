@@ -41,7 +41,7 @@ Next.js는 React 기반의 프레임워크로, 파일 기반 라우팅, SSR/SSG 
 
 ### React
 
-```
+```ts
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -60,7 +60,7 @@ function App() {
 
 ### Next.js
 
-```
+```ts
 // /app/about/page.tsx → `/about`
 
 export default function AboutPage() {
@@ -72,7 +72,7 @@ export default function AboutPage() {
 
 ### React (Client Side Rendering, CSR)
 
-```
+```ts
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -91,7 +91,7 @@ function Products() {
 
 ### Next.js App Router (Server Component에서 Fetch)
 
-```
+```ts
 import axios from 'axios';
 
 async function getProducts() {
@@ -108,7 +108,7 @@ export default async function ProductPage() {
 
 ### Next.js App Router (Client Component + useEffect + axios 조합으로 Fetch)
 
-```
+```ts
 // 1. app/products/page.tsx – Server Component (기본)
 
 import ProductList from './ProductList';
@@ -123,7 +123,7 @@ export default function ProductsPage() {
 }
 ```
 
-```
+```ts
 // 2. app/products/ProductList.tsx – Client Component (useEffect + axios 사용)
 
 'use client';
