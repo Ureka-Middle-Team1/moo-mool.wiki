@@ -85,7 +85,7 @@ const Button = styled.button`
 | 디자인 시스템 미리 정의 | O | X |
 | 컴포넌트 기반 스타일링 | X | O |
 | JavaScript에 CSS 통합 | X | O |
-| 클래스 네이밍 피로감 없음 | X | O |
+| 클래스 네이밍 피로감 | O | X |
 
 ---
 
