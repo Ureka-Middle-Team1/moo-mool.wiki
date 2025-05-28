@@ -159,10 +159,9 @@ Styled-Components의 주요 특징들은 아래와 같다.
 간단하게.. Next.js 15 환경에서 App Router와 Tailwind CSS v4를 사용해서, 공통적으로 **Button** 컴포넌트를 구현해서.. 아래의 요구사항들을 충족하는 버튼들을 3가지 방법으로 각각 구성해봤다.
 
 [주요 요구 사항]
-
-→ variant에 따른 스타일 분기 (ex. 기본 버튼 vs 테두리 버튼)
-→ 사이즈 조절
-→ hover, disabled 상태 처리
+- variant에 따른 스타일 분기 (ex. 기본 버튼 vs 테두리 버튼)
+- 사이즈 조절
+- hover, disabled 상태 처리
 <img width="413" alt="스크린샷 2025-05-28 10 36 06" src="https://github.com/user-attachments/assets/6f66d0fa-4ec5-47f1-9a50-38765d9a942b" />
 
 
