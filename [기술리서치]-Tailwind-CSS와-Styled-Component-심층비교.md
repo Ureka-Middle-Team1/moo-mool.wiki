@@ -161,12 +161,10 @@ Styled-Components의 주요 특징들은 아래와 같다.
 [주요 요구 사항]
 
 → variant에 따른 스타일 분기 (ex. 기본 버튼 vs 테두리 버튼)
-
 → 사이즈 조절
-
 → hover, disabled 상태 처리
+<img width="413" alt="스크린샷 2025-05-28 10 36 06" src="https://github.com/user-attachments/assets/6f66d0fa-4ec5-47f1-9a50-38765d9a942b" />
 
-![스크린샷 2025-05-28 13.27.03.png](Tailwind%20CSS%20Styled-Component%20%E1%84%87%E1%85%B5%E1%84%80%E1%85%AD%201ff888e3b2198054872bcf78f36cefa8/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2025-05-28_13.27.03.png)
 
 ### 비교기준1. 초기 개발 속도
 
