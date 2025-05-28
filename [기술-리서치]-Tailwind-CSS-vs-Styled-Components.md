@@ -79,7 +79,7 @@ const Button = styled.button`
 
 ## 선택 기준
 
-| 고려 요소 | Tailwind CSS 추천 | Styled-Components 추천 |
+| 고려 요소 | Tailwind CSS | Styled-Components |
 |-----------|-------------------|------------------------|
 | 빠른 프로토타이핑 | O | X |
 | 디자인 시스템 미리 정의 | O | X |
