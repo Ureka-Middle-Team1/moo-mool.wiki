@@ -5,13 +5,45 @@
 ![image](https://github.com/user-attachments/assets/91febd9f-3047-4bf7-9892-40afc78671f4)
 
 ## Redux
-Redux는 예측 가능하고 유지보수 가능한 전역 상태 관리를 제공하는 JS 라이브러리
-npm trends에서 볼 수 있듯이 가장 많이 사용되는 상태 관리 라이브러리, 그만큼 레퍼런스 자료도 많다.
+#### 장점
+- **예측 가능성**: 상태 변화가 액션과 리듀서를 통해 명확하게 추적 가능.
+- **중앙 집중식 관리**: 모든 전역 상태를 한 곳에서 관리, 대규모 프로젝트에 적합.
+- **디버깅/테스트 용이**: Redux DevTools 등 강력한 개발자 도구 지원.
+- **확장성**: 미들웨어(Redux-Saga, Redux-Thunk)로 비동기 처리, 로깅 등 다양한 확장 가능.
+- **TypeScript 호환**: Redux Toolkit 기반으로 타입 안전성 보장.
 
-하지만, UI 상태들을 매우 작게 관리되므로 Redux 스타일의 상태 관리 보일러플레이트가 부담이 될 수 있다.
+#### 단점
+- **복잡한 설정**: 스토어, 액션, 리듀서 등 초기 셋업이 복잡하고 러닝커브가 높음.
+- **보일러플레이트**: 코드량이 많아짐, 작은 프로젝트에는 과도할 수 있음.
+- **Next.js SSR 대응**: 서버/클라이언트 분리 필요, store 인스턴스 per-request 생성 필요.
 
-### Redux의 단점 
+#### Next.js/TypeScript 호환
+- 공식적으로 Next.js와의 통합 가이드 존재, SSR 환경에서 store 분리 필요.
+- Redux Toolkit + next-redux-wrapper 조합이 표준.
 
+```ts
+// store.ts
+import { configureStore } from '@reduxjs/toolkit';
+export const makeStore = () => configureStore({ reducer: { /* your reducers */ } });
+export type AppStore = ReturnType<typeof makeStore>;
+export type RootState = ReturnType<AppStore['getState']>;
+export type AppDispatch = AppStore['dispatch'];
+```
+
+```ts
+// _app.tsx
+import { Provider } from 'react-redux';
+import { makeStore } from './store';
+
+function MyApp({ Component, pageProps }) {
+  const store = makeStore();
+  return (
+    <Provider store={store}>
+      <Component {...pageProps} />
+    </Provider>
+  );
+}
+```
 
 ### 사용 기업
 ![image](https://github.com/user-attachments/assets/ce078f14-e941-4afb-9354-ae23e3271ba1)
@@ -20,6 +52,40 @@ npm trends에서 볼 수 있듯이 가장 많이 사용되는 상태 관리 라�
 
 
 ## Zustand
+#### 장점
+- **간단한 API**: 훅 기반, 별도 Provider 불필요. 상태 정의와 사용이 매우 직관적.
+- **경량/빠른 성능**: 번들 크기가 작고, 필요한 컴포넌트만 리렌더링.
+- **SSR 지원**: Next.js에서 SSR/CSR 모두 자연스럽게 동작, store 인스턴스 분리 전략 제공.
+- **TypeScript 호환**: 타입 추론과 타입 안전성이 우수.
+- **미들웨어 지원**: 로깅, 퍼시스턴스 등 확장 가능.
+
+#### 단점
+- **복잡한 상태 관리 한계**: 매우 복잡한 상태 트리, 대규모 엔터프라이즈에는 Redux만큼 강력하지 않을 수 있음.
+- **커뮤니티 규모**: Redux에 비해 자료와 커뮤니티가 작음.
+
+#### Next.js/TypeScript 호환
+- SSR/CSR 모두 지원, store 분리 패턴 공식 제공.
+- TypeScript와의 통합이 쉽고, 타입 추론이 자연스러움
+
+```ts
+// store.ts
+import { create } from 'zustand';
+
+type State = { count: number; increase: () => void; };
+export const useStore = create<State>((set) => ({
+  count: 0,
+  increase: () => set((state) => ({ count: state.count + 1 })),
+}));
+```
+
+```ts
+// 컴포넌트에서 사용
+import { useStore } from './store';
+function Counter() {
+  const { count, increase } = useStore();
+  return <button onClick={increase}>{count}</button>;
+}
+```
 
 ### 사용 기업
 ![image](https://github.com/user-attachments/assets/6f181dd8-b538-4b0b-a976-aacfdfce01ba)
@@ -28,7 +94,63 @@ npm trends에서 볼 수 있듯이 가장 많이 사용되는 상태 관리 라�
 
 ## Jotai
 
+#### 장점
+- **초경량/Atomic 모델**: 2kb 내외의 작은 크기, 상태를 atom 단위로 분리하여 미세하게 관리.
+- **불필요한 리렌더링 최소화**: atom 단위로 의존성 추적, 필요한 컴포넌트만 리렌더링.
+- **간결한 코드/유연성**: useState와 유사한 API, 작은 프로젝트부터 대규모까지 확장 가능.
+- **TypeScript/Next.js 호환**: 타입 지원 강력, SSR/CSR 모두 지원.
+- **다양한 유틸리티**: 비동기 atom, 파생 atom 등 고급 기능 지원.
+
+#### 단점
+- **복잡한 상태 트리 설계시 고려 필요**: atom이 많아지면 관리가 어려울 수 있음.
+- **커뮤니티/레퍼런스**: Redux보다는 작지만 꾸준히 성장 중.
+
+#### Next.js/TypeScript 호환
+- 공식적으로 Next.js, React Native 등과 호환.
+- Provider로 루트 감싸기만 하면 SSR/CSR 모두 자연스럽게 동작
+
+```ts
+// store.ts
+import { atom } from 'jotai';
+export const countAtom = atom(0);
+```
+
+```ts
+// _app.tsx
+import { Provider } from 'jotai';
+function MyApp({ Component, pageProps }) {
+  return (
+    <Provider>
+      <Component {...pageProps} />
+    </Provider>
+  );
+}
+```
+
+```ts
+// 컴포넌트에서 사용
+import { useAtom } from 'jotai';
+import { countAtom } from './store';
+function Counter() {
+  const [count, setCount] = useAtom(countAtom);
+  return <button onClick={() => setCount((c) => c + 1)}>{count}</button>;
+}
+```
+
 ### 사용 기업
 ![image](https://github.com/user-attachments/assets/596305a6-7ce7-4a6c-ac4c-13ccdd70d8b1)
 ![image](https://github.com/user-attachments/assets/480f4fd4-8bbf-4a88-ba56-0819f32e9673)
 
+## 비교 정리
+![image](https://github.com/user-attachments/assets/2286a847-e334-45b0-994e-5ebe7ad231aa)
+
+
+## 결론 및 선택 가이드
+- 대규모, 복잡한 비즈니스 로직, 상태 추적/디버깅이 중요:
+→ **Redux** (Redux Toolkit 추천)
+
+- 간단~중간 규모, 빠른 개발, SSR/CSR 자연스러운 전역 상태:
+→ **Zustand**(Next.js 공식 예제 및 다양한 미들웨어 활용)
+
+- 원자적 상태 분리, 불필요한 리렌더 최소화, useState 대체:
+→ **Jotai** (작고 빠른 상태 관리, atom 단위 확장)
